@@ -423,3 +423,4 @@
 #inquiryDialog :is(label,.form-note,#inquiryGoal,#inquiryIncludes li){color:#eee9e1}
 #inquiryDialog :is(summary,.inquiry-price){color:#e1c799}
 #inquiryDialog .field :is(input,select,textarea){border-color:#b59b7299}
+#styles .styles-grid .style-card{background:transparent;border-color:transparent;box-shadow:none}
