@@ -289,7 +289,7 @@ nav#navbar.scrolled .nav-logo-img {
         rgba(16, 21, 40, 0.16) 22%,
         rgba(16, 21, 40, 0.06) 45%,
         rgba(16, 21, 40, 0.62) 76%,
-        rgba(16, 16, 15, 0.98) 100%
+        var(--ink) 100%
     );
     z-index: 1;
     pointer-events: none;
