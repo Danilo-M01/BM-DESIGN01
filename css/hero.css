@@ -268,8 +268,8 @@ nav#navbar.scrolled .nav-logo-img {
 /* Hero Section Preserved */
 #home.hero {
     position: relative;
-    height: 100vh;
-    min-height: 680px;
+    height: 90vh;
+    min-height: 612px;
     max-height: none;
     display: flex;
     align-items: flex-end;
@@ -515,7 +515,7 @@ nav#navbar.scrolled .nav-logo-img {
     .lang-selector { display: none; }
     .hamburger { display: flex; }
     .nav-logo-img { height: 30px; }
-    #home.hero { height: 100vh; height: 100dvh; min-height: 560px; padding-bottom: 50px; align-items: flex-end; }
+    #home.hero { height: 90vh; height: 90dvh; min-height: 504px; padding-bottom: 50px; align-items: flex-end; }
     #home .hero-content { padding: 0 30px; max-width: 620px; width: 100%; }
     .hero-sub { font-size: 15px; line-height: 1.65; max-width: 480px; margin-bottom: 32px; color: rgba(244, 243, 240, 0.94); text-shadow: 0 2px 14px rgba(10, 14, 27, 0.8); }
     .hero-scroll-indicator { display: none; }
@@ -525,7 +525,7 @@ nav#navbar.scrolled .nav-logo-img {
     nav#navbar { padding: 18px 20px; }
     nav#navbar.scrolled { padding: 14px 20px; }
     .nav-logo-img { height: 26px; }
-    #home.hero { height: 100vh; height: 100dvh; min-height: 520px; justify-content: center; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); }
+    #home.hero { height: 90vh; height: 90dvh; min-height: 468px; justify-content: center; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); }
     #home .hero-content { padding: 0 20px; max-width: 480px; text-align: center; }
     .hero-sub { font-size: 13px; line-height: 1.55; margin: 0 auto 16px auto; max-width: 420px; text-shadow: 0 2px 14px rgba(10, 14, 27, 0.9), 0 0 24px rgba(10, 14, 27, 0.7); }
     .hero-buttons { justify-content: center; gap: 10px; width: 100%; max-width: 440px; margin: 0 auto; }
@@ -538,5 +538,5 @@ nav#navbar.scrolled .nav-logo-img {
     #home .hero-content { padding: 0 16px; }
     .hero-buttons { flex-direction: column; gap: 8px; }
     .hero-buttons .btn-primary,
-    .hero-buttons .btn-secondary { width: 100%; padding: 11px 14px; font-size: 10.5px; }
+    .hero-buttons .btn-secondary { flex: none; min-height: 46px; width: 100%; padding: 11px 14px; font-size: 10.5px; }
 }
