@@ -649,7 +649,22 @@
         const tray = document.createElement('details');
         tray.id = 'choiceTray';
         tray.innerHTML = '<summary><span></span><b aria-live="polite"></b></summary><div class="choice-list"></div>';
-        document.body.append(tray);
+        const actions = document.createElement('div');
+        actions.id = 'choiceActions';
+        const bookStyle = document.createElement('button');
+        bookStyle.id = 'bookStyle';
+        bookStyle.type = 'button';
+        bookStyle.setAttribute('aria-haspopup', 'dialog');
+        bookStyle.setAttribute('aria-controls', 'inquiryDialog');
+        bookStyle.addEventListener('click', () => {
+            tray.open = false;
+            const collections = site.collections.filter(c => saved.has(c.id));
+            // Keep every selected style when a package has a lower limit.
+            const single = collections.length === 1 ? collections[0] : null;
+            openInquiry(single && selectedStyles.size <= single.maxStyles ? single.id : 'custom');
+        });
+        actions.append(bookStyle, tray);
+        document.body.append(actions);
         const strategies = [...document.querySelectorAll('.strategy-card')];
         const items = [...site.collections, ...strategies.map(el => ({id:el.querySelector('h3').id,el}))];
         const words = () => ({
@@ -679,7 +694,9 @@
         function refreshTray(){
             const w=words();
             const total=saved.size+selectedStyles.size;
-            tray.hidden=!total;
+            actions.hidden=!total;
+            bookStyle.hidden = !selectedStyles.size && !site.collections.some(c => saved.has(c.id));
+            bookStyle.textContent = ({sr:'Zakaži stil', en:'Book a style', ru:'Заказать стиль'})[getLang()] || 'Book a style';
             if(!total) tray.open=false;
             tray.querySelector('summary span').textContent=w[0];
             tray.querySelector('b').textContent=total;
@@ -697,7 +714,7 @@
                 link.onclick=()=>{tray.open=false;open();};
                 del.textContent='×';
                 del.setAttribute('aria-label',w[5]+' '+name);
-                del.onclick=()=>{remove();refreshTray();if(!tray.hidden)tray.querySelector('summary').focus();};
+                del.onclick=()=>{remove();refreshTray();if(!actions.hidden)tray.querySelector('summary').focus();};
                 line.append(link,del);list.append(line);
             }
             function heading(text){const title=document.createElement('h4');title.textContent=text;list.append(title);}

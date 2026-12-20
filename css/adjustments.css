@@ -428,8 +428,12 @@
 
 .save-choice{display:block;grid-column:1/-1;width:100%;text-align:left;font:500 14px/1.4 var(--body);color:#e1c799;background:transparent;border:none;border-top:1px solid var(--line);padding:10px 0;margin-top:8px;min-height:44px}
 .save-choice[aria-pressed=true]{color:#fff}
-#choiceTray{position:fixed;z-index:950;right: max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));color:var(--paper);font:500 14px/1.4 var(--body)}
-#choiceTray[hidden],body.dialog-open #choiceTray{display:none}
+#choiceActions{position:fixed;z-index:950;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));color:var(--paper);font:500 14px/1.4 var(--body);display:flex;align-items:center;justify-content:flex-end;gap:8px;max-width:calc(100% - 28px)}
+#choiceActions[hidden],body.dialog-open #choiceActions,#bookStyle[hidden]{display:none}
+#bookStyle{min-height:46px;padding:8px 17px;font:inherit;font-weight:600;background:#dfc593;color:#141310;border:1px solid #dfc593;border-radius:30px;box-shadow:0 5px 24px #0006;cursor:pointer}
+#bookStyle:hover{background:#efdbb6}
+#bookStyle:focus-visible,#choiceTray summary:focus-visible{outline:2px solid white;outline-offset:3px}
+#choiceTray{position:relative}
 #choiceTray summary,#choiceTray .choice-list{background:rgba(14,14,13,.97);border:1px solid var(--gold);box-shadow:0 5px 24px #0006}
 #choiceTray summary{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:46px;border-radius:30px;padding:6px 9px 6px 18px}
 #choiceTray summary::-webkit-details-marker{display:none}
@@ -440,7 +444,12 @@
 #choiceTray button{border:0;background:none;color:inherit;text-align:left;font:inherit;min-height:44px;padding:6px 0;flex:1}
 #choiceTray button:last-child{flex:0 0 44px;text-align:center;font-size:22px;color:#e1c799}
 #choiceTray button:hover,.save-choice:hover{color:white;text-decoration:underline}
-body:has(#choiceTray:not([hidden])) .site-footer{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+body:has(#choiceActions:not([hidden])) .site-footer{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+@media(max-width:380px){
+ #choiceActions{font-size:13px;gap:6px}
+ #bookStyle{padding-inline:10px}
+ #choiceTray summary{padding-inline:10px 6px;gap:6px}
+}
 
 
 #mainContent :is(.collection-cta,.brochure,.text-link,.button)>.arrow,
