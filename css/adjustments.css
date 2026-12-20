@@ -456,3 +456,10 @@ body:has(#choiceTray:not([hidden])) .site-footer{padding-bottom:calc(82px + env(
 #inquiryDialog .style-option span{font:500 14px/1.4 var(--body);color:#f7f2e8}
 #inquiryDialog .save-choice{margin-top:0}
 #inquiryDialog #inquiryTitle{font-family:var(--display);letter-spacing:-.015em}
+
+#styles .style-text,#styles .style-action{
+ text-shadow:0 1px 4px #000,0 0 10px rgba(0,0,0,.85);
+}
+#styles .style-card:is(:hover,.is-selected) .style-image{outline-color:#e1c799}
+#styles .style-card.is-selected .style-image{outline-width:2px}
+#styles .style-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
