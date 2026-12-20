@@ -482,3 +482,34 @@ body:has(#choiceTray:not([hidden])) .site-footer{padding-bottom:calc(82px + env(
  background:#735931;
  color:white;
 }
+
+/* Shared field edges and aligned baselines in the proposal form. */
+#inquiryDialog{--form-inset:22px;--field-gap:14px}
+#inquiryDialog :is(.dialog-toolbar,.inquiry-summary,#inquiryForm){padding-inline:var(--form-inset)}
+#inquiryForm .form-grid{align-items:stretch;gap:var(--field-gap) 20px;margin-bottom:var(--field-gap)}
+#inquiryForm>.field{margin-bottom:var(--field-gap)}
+#inquiryForm .field{display:flex;flex-direction:column;align-items:stretch}
+#inquiryForm .field label{color:#e4d5bd;line-height:1.4;margin:0;letter-spacing:.015em}
+#inquiryForm .field :is(input,select,textarea){
+ display:block;box-sizing:border-box;width:100%;margin: auto 0 0;padding:8px 0;
+ border:0;border-radius:0;border-bottom:1px solid rgba(225,199,153,.58);
+ color:#fff;font:500 16px/1.45 var(--body);text-align:left
+}
+#inquiryForm .field :is(input,select){height:44px}
+#inquiryForm .field select{padding-right:18px;color-scheme:dark;text-overflow:ellipsis}
+#inquiryForm .field textarea{height:66px;resize:vertical}
+#inquiryForm .field :is(input,select,textarea):focus{border-color:#ffe4af}
+#inquiryForm .field :is(input,select,textarea):focus-visible{outline:1px solid #dfc593;outline-offset:2px}
+#inquiryForm .extra-fields{border-top:0}
+#inquiryForm .extra-fields .form-grid{padding-top:6px}
+#inquiryForm details summary{min-height:46px;line-height:1.4}
+#inquiryForm .extra-styles{border-bottom:1px solid var(--line)}
+#inquiryForm .style-options-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#inquiryForm .style-option>span{display:grid;place-items:center;height:100%;min-height:44px;padding:6px;text-align:center;overflow-wrap:anywhere}
+@media(max-width:760px){
+ #inquiryDialog{--form-inset:16px;--field-gap:12px}
+ #inquiryForm .style-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ #inquiryForm .form-grid{grid-template-columns:minmax(0,1fr)}
+}
