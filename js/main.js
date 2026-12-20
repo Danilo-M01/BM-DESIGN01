@@ -116,6 +116,7 @@
            CREATIVE STYLES SELECTION
         ============================================ */
         const updateSelectedStyles = () => {
+            refreshTray();
             document.querySelectorAll('[data-style]').forEach(btn => {
                 const selected = selectedStyles.has(btn.dataset.style);
                 btn.setAttribute('aria-pressed', String(selected));
@@ -270,6 +271,7 @@
 
         const renderCollection = () => {
             if (!currentCollection) return;
+            refreshTray();
             if ($('inquiryTitle')) $('inquiryTitle').textContent = collectionName(currentCollection);
             if ($('inquiryPrice')) $('inquiryPrice').textContent = priceText(currentCollection);
             if ($('inquiryGoal')) $('inquiryGoal').textContent = t(`offer.${currentCollection.id}.goal`);
@@ -381,6 +383,9 @@
             } else {
                 updateStyleHint();
             }
+            selectedStyles.clear();
+            styleBoxes().filter(b=>b.checked).forEach(b=>selectedStyles.add(b.value));
+            updateSelectedStyles();
             hideResult();
         }));
 
@@ -640,9 +645,99 @@
             }
         }
 
+        const saved = new Set();
+        const tray = document.createElement('details');
+        tray.id = 'choiceTray';
+        tray.innerHTML = '<summary><span></span><b aria-live="polite"></b></summary><div class="choice-list"></div>';
+        document.body.append(tray);
+        const strategies = [...document.querySelectorAll('.strategy-card')];
+        const items = [...site.collections, ...strategies.map(el => ({id:el.querySelector('h3').id,el}))];
+        const words = () => ({
+            sr:['Moj izbor','Usluge','Stilovi','Dodaj u izbor','Ukloni iz izbora','Ukloni'],
+            en:['My selection','Services','Styles','Add to selection','Remove from selection','Remove'],
+            ru:['Мой выбор','Услуги','Стили','Добавить в выбор','Убрать из выбора','Убрать']
+        }[getLang()] || ['My selection','Services','Styles','Add to selection','Remove from selection','Remove']);
+        const controls = [];
+        function saveControl(parent, id) {
+            const button = document.createElement('button');
+            button.type='button';
+            button.className='save-choice';
+            button.onclick=()=>{
+                const key=id || currentCollection?.id;
+                if (!key) return;
+                if(saved.has(key)) saved.delete(key); else saved.add(key);
+                refreshTray();
+            };
+            parent.append(button);
+            controls.push({button,id});
+        }
+        document.querySelectorAll('.collection-card[data-collection]').forEach(card=>{
+            saveControl(card.querySelector('.collection-body'),card.dataset.collection);
+        });
+        strategies.forEach(card=>saveControl(card.querySelector('.strategy-card-bottom'),card.querySelector('h3').id));
+        saveControl(inquiryDialog.querySelector('.inquiry-summary'),null);
+        function refreshTray(){
+            const w=words();
+            const total=saved.size+selectedStyles.size;
+            tray.hidden=!total;
+            if(!total) tray.open=false;
+            tray.querySelector('summary span').textContent=w[0];
+            tray.querySelector('b').textContent=total;
+            controls.forEach(({button,id})=>{
+                const on=saved.has(id || currentCollection?.id);
+                button.textContent=(on?'✓  ':'＋  ')+w[on?4:3];
+                button.setAttribute('aria-pressed',String(on));
+            });
+            const list=tray.querySelector('.choice-list');
+            list.replaceChildren();
+            function row(name,open,remove){
+                const line=document.createElement('div');
+                const link=document.createElement('button'),del=document.createElement('button');
+                link.textContent=name;
+                link.onclick=()=>{tray.open=false;open();};
+                del.textContent='×';
+                del.setAttribute('aria-label',w[5]+' '+name);
+                del.onclick=()=>{remove();refreshTray();if(!tray.hidden)tray.querySelector('summary').focus();};
+                line.append(link,del);list.append(line);
+            }
+            function heading(text){const title=document.createElement('h4');title.textContent=text;list.append(title);}
+            if(saved.size)heading(w[1]);
+            items.filter(i=>saved.has(i.id)).forEach(i=>{
+                row(i.el?i.el.querySelector('h3').textContent:collectionName(i),
+                    ()=>i.el?i.el.scrollIntoView({block:'center'}):openInquiry(i.id),()=>saved.delete(i.id));
+            });
+            if(selectedStyles.size)heading(w[2]);
+            site.styles.filter(i=>selectedStyles.has(i.id)).forEach(i=>{
+                row(t(i.nameKey)||i.name,()=>document.querySelector('[data-style="'+i.id+'"]').scrollIntoView({block:'center'}),
+                    ()=>{selectedStyles.delete(i.id);updateSelectedStyles();});
+            });
+            try {sessionStorage.setItem('bm.selection.v1',JSON.stringify([[...saved],[...selectedStyles]]));} catch {}
+        }
+        try {
+            const [services,styles]=JSON.parse(sessionStorage.getItem('bm.selection.v1')||'[[],[]]');
+            items.forEach(i=>{if(services.includes(i.id))saved.add(i.id);});
+            site.styles.forEach(i=>{if(styles.includes(i.id))selectedStyles.add(i.id);});
+        } catch {}
+        document.addEventListener('bm:langchange',refreshTray);
+        document.addEventListener('click',e=>{if(!tray.contains(e.target)&&!e.composedPath().includes(tray))tray.open=false;});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tray.open){tray.open=false;tray.querySelector('summary').focus();}});
+
         updateSelectedStyles();
     };
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
     else init();
+})();
+
+(() => {
+ const dialog = document.getElementById('inquiryDialog');
+ const syncCount = () => {
+   const count = dialog.querySelectorAll('input[name="styles"]:checked').length;
+   document.getElementById('pickedCount').textContent = count ? '(' + count + ')' : '';
+ };
+ dialog.addEventListener('change', syncCount);
+ new MutationObserver(() => {
+   if (dialog.open) syncCount();
+   else dialog.querySelectorAll('details').forEach(el => el.open = false);
+ }).observe(dialog, {attributes:true, attributeFilter:['open']});
 })();

@@ -333,7 +333,7 @@
 #work .circle-button::before,#work .project-hover::after,
 #collections .portfolio-example::after,.project-gallery .gallery-open-label::after{
  content:"";display:inline-block;vertical-align:middle;width:20px;height:20px;
- background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e1c799' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19 5M6.5 5H19v12.5'/%3E%3C/svg%3E");
+ background:center/contain no-repeat url("./open-arrow.svg");
  transition:transform .24s ease;pointer-events:none
 }
 #work .circle-button::before{width:22px;height:22px}
@@ -424,3 +424,35 @@
 #inquiryDialog :is(summary,.inquiry-price){color:#e1c799}
 #inquiryDialog .field :is(input,select,textarea){border-color:#b59b7299}
 #styles .styles-grid .style-card{background:transparent;border-color:transparent;box-shadow:none}
+
+
+.save-choice{display:block;grid-column:1/-1;width:100%;text-align:left;font:500 14px/1.4 var(--body);color:#e1c799;background:transparent;border:none;border-top:1px solid var(--line);padding:10px 0;margin-top:8px;min-height:44px}
+.save-choice[aria-pressed=true]{color:#fff}
+#choiceTray{position:fixed;z-index:950;right: max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));color:var(--paper);font:500 14px/1.4 var(--body)}
+#choiceTray[hidden],body.dialog-open #choiceTray{display:none}
+#choiceTray summary,#choiceTray .choice-list{background:rgba(14,14,13,.97);border:1px solid var(--gold);box-shadow:0 5px 24px #0006}
+#choiceTray summary{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:46px;border-radius:30px;padding:6px 9px 6px 18px}
+#choiceTray summary::-webkit-details-marker{display:none}
+#choiceTray b{display:grid;place-items:center;background:#dfc593;color:#141310;border-radius:50%;width:30px;height:30px}
+#choiceTray .choice-list{position:absolute;bottom:calc(100% + 10px);right:0;width:min(340px,100vw - 32px);max-height:60dvh;overflow:auto;overscroll-behavior:contain;padding:8px 16px 14px;border-radius:16px}
+#choiceTray h4{font:400 24px/1.2 var(--display);color:#e1c799;margin:12px 0 6px}
+#choiceTray .choice-list>div{display:flex;align-items:center;border-top:1px solid var(--line)}
+#choiceTray button{border:0;background:none;color:inherit;text-align:left;font:inherit;min-height:44px;padding:6px 0;flex:1}
+#choiceTray button:last-child{flex:0 0 44px;text-align:center;font-size:22px;color:#e1c799}
+#choiceTray button:hover,.save-choice:hover{color:white;text-decoration:underline}
+body:has(#choiceTray:not([hidden])) .site-footer{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+
+
+#mainContent :is(.collection-cta,.brochure,.text-link,.button)>.arrow,
+#inquiryDialog .arrow,#projectDialog .arrow{
+ display:inline-block;flex:0 0 20px;width:20px;height:20px;font-size:0;
+ background:center/contain no-repeat url("./open-arrow.svg")
+}
+.button-light>.arrow,#inquirySubmit .arrow{filter:brightness(.2)}
+#inquiryDialog .inquiry-layout{background:transparent}
+#inquiryDialog .star-field{z-index:-1;opacity:.65}
+#inquiryDialog .inquiry-summary,#inquiryDialog #inquiryForm{background:transparent}
+#inquiryDialog .style-option input:checked+span{background:transparent;color:#ffe1a6}
+#inquiryDialog .style-option span{font:500 14px/1.4 var(--body);color:#f7f2e8}
+#inquiryDialog .save-choice{margin-top:0}
+#inquiryDialog #inquiryTitle{font-family:var(--display);letter-spacing:-.015em}
