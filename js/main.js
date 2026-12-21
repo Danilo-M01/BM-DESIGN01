@@ -115,6 +115,366 @@
         /* ============================================
            CREATIVE STYLES SELECTION
         ============================================ */
+
+        const styleGrid = document.querySelector('#styles .styles-grid');
+        const examples = Array.from(styleGrid.querySelectorAll('.style-card'));
+        const swatches = document.createElement('div');
+        swatches.className = 'style-swatches';
+        swatches.setAttribute('role','group');
+        swatches.setAttribute('aria-labelledby','stylesTitle');
+
+        const count = examples.length;
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        const rail = document.createElement('div');
+        rail.className = 'style-rail';
+        const arrows = [-1,1].map(step=>{
+            const button = document.createElement('button');
+            button.type='button';
+            button.className='rail-arrow';
+            button.onclick=()=>moveTo(target+step);
+            return button;
+        });
+        const indicator=document.createElement('output');
+        indicator.className='rail-count';
+        const wrapIndex = n => (n+count)%count;
+        let current=-1, position=count, frame;
+        // Only the middle set is in the tab order. The two visual buffers
+        // let swipes cross the boundary between 09 and 01 without a gap.
+        const tiles = Array.from({length:count*3},(_,n)=>{
+            const card=examples[n%count];
+            const tile=document.createElement('button');
+            tile.type='button';
+            tile.tabIndex=-1;
+            if(n<count || n>=2*count) tile.setAttribute('aria-hidden','true');
+            tile.setAttribute('aria-controls',card.id='preview-'+card.dataset.style);
+            const image=card.querySelector('.artwork').cloneNode(true);
+            image.setAttribute('aria-hidden','true');
+            tile.append(image,card.querySelector('.style-number').cloneNode(true));
+            tile.onclick=()=>moveTo(n);
+            swatches.append(tile);
+            return tile;
+        });
+
+        // One fractional slide position drives both strips. The adjacent
+        // images stay in the frame even when the current card changes.
+        const film=document.createElement('div');
+        film.className='style-film';
+        film.append(...tiles);
+        swatches.append(film);
+        const photos=examples.map(card=>card.querySelector('.style-image'));
+        const art=photos.map(photo=>photo.querySelector('.artwork'));
+        const strips=photos.map((photo,i)=>{
+            const strip=document.createElement('span');
+            strip.className='photo-film';
+            const adjacent=offset=>{
+                const copy=art[wrapIndex(i+offset)].cloneNode(true);
+                copy.setAttribute('aria-hidden','true');
+                return copy;
+            };
+            photo.prepend(strip);
+            strip.append(adjacent(-1),art[i],adjacent(1));
+            return strip;
+        });
+        let progress=count, pitch=0, origin=0, target=count;
+        function measure(){
+            const first=tiles[0].getBoundingClientRect();
+            pitch=(tiles[count].getBoundingClientRect().left-first.left)/count;
+            origin=(swatches.clientWidth-tiles[0].offsetWidth)/2;
+            paint(progress);
+        }
+        function paint(value){
+            progress=value;
+            position=Math.round(value);
+            const index=wrapIndex(position);
+            if(current!==index){
+                if(current>=0) examples[current].hidden=true;
+                current=index;
+                examples[current].hidden=false;
+                tiles.forEach((tile,i)=>{
+                    tile.setAttribute('aria-pressed',String(i%count===index));
+                    tile.tabIndex=i===count+index?0:-1;
+                });
+                indicator.textContent=String(index+1).padStart(2,'0')+'  /  '+String(count).padStart(2,'0');
+            }
+            film.style.transform='translate3d('+(origin-value*pitch)+'px,0,0)';
+            strips[current].style.transform='translate3d('+((position-value-1)*100)+'%,0,0)';
+        }
+        function stop(){
+            cancelAnimationFrame(frame);
+        }
+        function moveTo(n,instant=false){
+            stop();
+            cancelStyleWheel();
+            target=n;
+            const start=progress, began=performance.now();
+            const duration=Math.min(380,145+115*Math.abs(n-start));
+            function tick(now){
+                const t=instant||reduceMotion.matches?1:Math.max(0,Math.min(1,(now-began)/duration));
+                if(t<1){
+                    paint(n+(start-n)*(1-t)**3);
+                    frame=requestAnimationFrame(tick);
+                }else{
+                    target=count+wrapIndex(n);
+                    paint(target);
+                    if(swatches.contains(document.activeElement)) tiles[target].focus({preventScroll:true});
+                }
+            }
+            tick(began);
+        }
+        function previewStyle(id,jump=false){
+            const index=examples.findIndex(card=>card.dataset.style===id);
+            if(index<0) return;
+            moveTo(count+index,true);
+            if(jump){
+                examples[index].focus({preventScroll:true});
+                styleGrid.scrollIntoView({block:'center'});
+            }
+        }
+        swatches.addEventListener('keydown',e=>{
+            const keys={ArrowLeft:target-1,ArrowRight:target+1,Home:count,End:count*2-1};
+            if(!Object.hasOwn(keys,e.key)) return;
+            e.preventDefault();
+            moveTo(keys[e.key]);
+        });
+        // Use a fixed release threshold in CSS pixels, independent of screen size.
+        const shortSwipe=14, flick=9;
+        function surfaceScale(el,point){
+            if(swatches.contains(el)) return pitch;
+            // Some mobile browsers report the button rather than the image inside it.
+            if(!el.closest('.style-card')) return 0;
+            const rect=photos[current].getBoundingClientRect();
+            if(point.clientY<rect.top || point.clientY>rect.bottom) return 0;
+            return Math.min(220,rect.width*.55);
+        }
+        // Both galleries use the same touch, mouse and trackpad thresholds.
+        function bindSwipe(surface,{surfaceScale,read,paint,stop,moveTo}){
+            let drag, settling, suppressTap=false, wheelStart=null;
+            function cancelWheel(){
+                clearTimeout(settling);
+                wheelStart=null;
+            }
+            function beginSwipe(e,point,id){
+                suppressTap=false;
+                const scale=surfaceScale(e.target,point);
+                if(!scale) return;
+                drag={id,x:point.clientX,y:point.clientY,time:e.timeStamp,scale};
+            }
+            function trackSwipe(e,point,id){
+                const d=drag;
+                if(!d || d.id!==id) return;
+                const dx=d.x-point.clientX,dy=d.y-point.clientY;
+                if(!d.active){
+                    // Ignore initial finger jitter and leave vertical scrolling native.
+                    if(Math.abs(dy)>9 && Math.abs(dy)>Math.abs(dx)*1.25){drag=null;return;}
+                    if(Math.abs(dx)<4 || Math.abs(dx)<Math.abs(dy))return;
+                    cancelWheel();
+                    stop();
+                    d.start=read();
+                    d.active=suppressTap=true;
+                    if(e.type==='pointermove' && e.buttons) surface.setPointerCapture(id);
+                    surface.classList.add('scrubbing');
+                }
+                if(e.cancelable && e.type==='touchmove')e.preventDefault();
+                const v=d.start+dx/d.scale;
+                paint(v);
+            }
+            function finishSwipe(e,point,id,cancelled=false){
+                const d=drag;
+                if(!d || d.id!==id) return;
+                // Short flicks can arrive with no intermediate move event.
+                if(!cancelled && !d.active) trackSwipe(e,point,id);
+                if(!d.active){drag=null;return;}
+                drag=null;
+                surface.classList.remove('scrubbing');
+                const dx=d.x-point.clientX;
+                const threshold=e.timeStamp-d.time<240 ? flick : shortSwipe;
+                let next=Math.round(read());
+                if(!cancelled && Math.abs(dx)>=threshold && next===Math.round(d.start)){
+                    next+=Math.sign(dx);
+                }
+                moveTo(next);
+            }
+            // A native touch stream, where available, takes over from pointerdown.
+            // Keep its target on the grid so the gesture survives a card change.
+            surface.addEventListener('touchstart',e=>{
+                if(e.touches.length===1) beginSwipe(e,e.touches[0],'finger');
+                else if(drag) finishSwipe(e,e.touches[0],drag.id,true);
+            },{passive:true});
+            surface.addEventListener('touchmove',e=>{
+                if(e.touches.length===1) trackSwipe(e,e.touches[0],'finger');
+            },{passive:false});
+            surface.addEventListener('touchend',e=>finishSwipe(e,e.changedTouches[0],'finger'));
+            surface.addEventListener('touchcancel',e=>finishSwipe(e,e.changedTouches[0],'finger',true));
+            surface.addEventListener('pointerdown',e=>{
+                if(e.isPrimary && e.button===0) beginSwipe(e,e,e.pointerId);
+            });
+            window.addEventListener('pointermove',e=>trackSwipe(e,e,e.pointerId),{passive:true});
+            window.addEventListener('pointerup',e=>finishSwipe(e,e,e.pointerId));
+            window.addEventListener('pointercancel',e=>finishSwipe(e,e,e.pointerId,true));
+            surface.addEventListener('lostpointercapture',e=>{
+                if(e.target===surface)finishSwipe(e,e,e.pointerId,true);
+            });
+            surface.addEventListener('click',e=>{
+                if(suppressTap && e.detail){
+                    e.preventDefault();
+                    e.stopPropagation();
+                    suppressTap=false;
+                }
+            },true);
+            surface.addEventListener('wheel',e=>{
+                if(e.ctrlKey || drag)return;
+                const dx=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;
+                if(!dx || (!e.shiftKey && Math.abs(dx)<=Math.abs(e.deltaY)))return;
+                const scale=surfaceScale(e.target,e);
+                if(!scale)return;
+                e.preventDefault();
+                stop();
+                clearTimeout(settling);
+                if(wheelStart===null)wheelStart=read();
+                const delta=dx*(e.deltaMode===1?16:1)/scale;
+                paint(read()+delta);
+                settling=setTimeout(()=>{
+                    const offset=read()-wheelStart;
+                    let next=Math.round(read());
+                    if(next===Math.round(wheelStart) && Math.abs(offset)*scale>=shortSwipe)next+=Math.sign(offset);
+                    wheelStart=null;
+                    moveTo(next);
+                },90);
+            },{passive:false});
+            return cancelWheel;
+        }
+        const cancelStyleWheel=bindSwipe(styleGrid,{
+            surfaceScale,read:()=>progress,
+            paint:v=>paint(Math.max(4,Math.min(tiles.length-5,v))),
+            stop,moveTo
+        });
+        function namePreviews(){
+            const labels={sr:['Prethodni stil','Sledeći stil'],ru:['Предыдущий стиль','Следующий стиль'],en:['Previous style','Next style']};
+            arrows.forEach((button,i)=>button.setAttribute('aria-label',(labels[getLang()]||labels.en)[i]));
+            tiles.forEach((tile,n)=>{
+                const card=examples[n%count];
+                const title=card.querySelector('strong').textContent;
+                const label=card.querySelector('.style-local-name').textContent;
+                tile.setAttribute('aria-label',title===label?title:title+' · '+label);
+            });
+        }
+        rail.append(swatches,arrows[0],indicator,arrows[1]);
+        styleGrid.prepend(rail);
+        styleGrid.classList.add('editorial-styles');
+        examples.forEach(card=>card.hidden=true);
+        namePreviews();
+        document.addEventListener('bm:langchange',namePreviews);
+        previewStyle(examples[0].dataset.style);
+        measure();
+        new ResizeObserver(measure).observe(swatches);
+
+        // Each collection gallery moves its own original cards. Do not duplicate
+        // interactive content or copy form and selection state.
+        function initCollectionGallery(selector,titleId,prefix){
+            const grid=document.querySelector(selector);
+            if(!grid) return;
+            const cards=Array.from(grid.querySelectorAll('article[data-collection]'));
+            if(cards.length<3) return;
+            const mobile=matchMedia('(max-width:989px)');
+            const holder=document.createElement('div');
+            holder.className='collection-gallery';
+            holder.style.setProperty('--total',cards.length);
+            const nav=document.createElement('div');
+            nav.className='collection-nav';
+            nav.setAttribute('role','group');
+            nav.setAttribute('aria-labelledby',titleId);
+            grid.before(holder);
+            holder.append(nav,grid);
+            let index=0, offset=0, animation;
+            const choices=cards.map((card,i)=>{
+                const button=document.createElement('button');
+                button.type='button';
+                button.setAttribute('aria-controls',card.id=prefix+'-'+card.dataset.collection);
+                button.onclick=()=>go(i);
+                nav.append(button);
+                return button;
+            });
+            choices.forEach((button,i)=>button.append(cards[i].querySelector('h4 span').cloneNode(true)));
+            const wrap=n=>(n%cards.length+cards.length)%cards.length;
+            function nearest(distance){
+                const d=wrap(distance);
+                return d>cards.length/2 || (d===cards.length/2 && distance<0) ? d-cards.length : d;
+            }
+            function paintCards(value,limit=1){
+                if(!mobile.matches)return;
+                offset=Math.max(-limit,Math.min(limit,value));
+                cards.forEach((card,i)=>{
+                    const x=nearest(i-index-offset);
+                    const weight=Math.max(0,1-Math.abs(x));
+                    card.style.setProperty('--slide',x);
+                    card.style.setProperty('--weight',weight);
+                    card.style.setProperty('--copy-opacity',Math.max(0,2*weight-1));
+                });
+                nav.style.setProperty('--current',wrap(index+Math.round(offset)));
+            }
+            function stopMotion(){cancelAnimationFrame(animation)}
+            function sync(){
+                stopMotion();
+                cancelWheel();
+                const active=mobile.matches;
+                nav.hidden=!active;
+                cards.forEach((card,i)=>{
+                    card.inert=active && index!==i;
+                    choices[i].setAttribute('aria-pressed',String(index===i));
+                });
+                if(active)paintCards(0);
+            }
+            function go(n){
+                if(!mobile.matches)return;
+                stopMotion();
+                cancelWheel();
+                const to=nearest(n-index);
+                const from=offset, start=performance.now();
+                const duration=150+120*Math.abs(to-from);
+                function step(now){
+                    const t=reduceMotion.matches?1:Math.min(1,Math.max(0,(now-start)/duration));
+                    if(t<1){
+                        paintCards(to+(from-to)*(1-t)**3,cards.length/2);
+                        animation=requestAnimationFrame(step);
+                        return;
+                    }
+                    if(to){
+                        const previous=cards[index];
+                        index=wrap(n);
+                        if(previous.contains(document.activeElement)) choices[index].focus({preventScroll:true});
+                        previous.querySelector('details').open=false;
+                    }
+                    sync();
+                }
+                step(start);
+            }
+            const cancelWheel=bindSwipe(holder,{
+                surfaceScale(el){
+                    if(!mobile.matches || el.closest('details[open] .collection-full'))return 0;
+                    return Math.min(220,cards[index].clientWidth*.55);
+                },
+                read:()=>index+offset,paint:v=>paintCards(v-index),
+                stop:stopMotion,moveTo:go
+            });
+            nav.addEventListener('keydown',e=>{
+                const keys={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:cards.length-1};
+                if(!Object.hasOwn(keys,e.key))return;
+                e.preventDefault();
+                choices[wrap(keys[e.key])].focus({preventScroll:true});
+                go(keys[e.key]);
+            });
+            grid.addEventListener('click',e=>{
+                if(!mobile.matches || e.target!==grid)return;
+                const box=cards[index].getBoundingClientRect();
+                if(e.clientX<box.left)go(index-1);
+                if(e.clientX>box.right)go(index+1);
+            });
+            mobile.addEventListener('change',sync);
+            sync();
+        }
+        window.initBMWork?.(bindSwipe);
+        initCollectionGallery('#collections .collection-grid-standard','signatureTitle','signature');
+        initCollectionGallery('#collections .collection-grid-campaign','campaignTitle','campaign');
         const updateSelectedStyles = () => {
             refreshTray();
             document.querySelectorAll('[data-style]').forEach(btn => {
@@ -122,6 +482,7 @@
                 btn.setAttribute('aria-pressed', String(selected));
                 btn.classList.toggle('is-selected', selected);
             });
+            tiles.forEach((tile,n)=>tile.classList.toggle('saved',selectedStyles.has(examples[n%count].dataset.style)));
             const countEl = $('selectedStyleCount');
             if (countEl) countEl.textContent = String(selectedStyles.size);
             const bar = $('selectedStylesBar');
@@ -269,9 +630,71 @@
             updateStyleHint();
         };
 
+        // Reuse the original collection and style artwork inside the inquiry.
+        const bodyScroll = inquiryDialog.querySelector('.inquiry-layout');
+        const photoByStyle = new Map(examples.map((card,i)=>[card.dataset.style,art[i]]));
+        function stylePhoto(id){
+            const picture=photoByStyle.get(id).cloneNode(false);
+            picture.removeAttribute('role');
+            picture.removeAttribute('aria-label');
+            picture.setAttribute('aria-hidden','true');
+            return picture;
+        }
+        styleBoxes().forEach(input=>input.nextElementSibling.prepend(stylePhoto(input.value)));
+
+        function showPickedStyles(){
+            const checked=styleBoxes().filter(input=>input.checked);
+            $('pickedCount').textContent=checked.length?'('+checked.length+')':'';
+            $('pickedPhotos').replaceChildren(...checked.map(input=>stylePhoto(input.value)));
+        }
+        function showOfferPicture(id){
+            const picture=$('offerPicture');
+            if(picture.dataset.id===id)return;
+            const source=document.querySelector('.collection-card[data-collection="'+id+'"] .collection-visual :is(img,.artwork)');
+            if(!source)return;
+            const preview=source.cloneNode(false);
+            if(preview.tagName==='IMG'){
+                preview.loading='eager';
+                preview.alt='';
+            }
+            picture.replaceChildren(preview);
+            picture.dataset.id=id;
+        }
+
+        // On-screen keyboards can shrink or move the visible portion of a
+        // mobile page without changing the CSS layout viewport.
+        const viewport=window.visualViewport;
+        let fitFrame;
+        function fitInquiry(){
+            if(!inquiryDialog.open || !viewport || viewport.scale!==1)return;
+            cancelAnimationFrame(fitFrame);
+            fitFrame=requestAnimationFrame(()=>{
+                if(!inquiryDialog.open)return;
+                inquiryDialog.style.setProperty('--visible-height',viewport.height+'px');
+                inquiryDialog.style.setProperty('--visible-top',viewport.offsetTop+'px');
+                const input=document.activeElement;
+                if(!bodyScroll.contains(input) || !input.matches('input,textarea,select'))return;
+                const rect=(input.closest('.field,.style-option,.offer-picker')||input).getBoundingClientRect();
+                const area=bodyScroll.getBoundingClientRect();
+                if(rect.bottom>area.bottom-10)bodyScroll.scrollTop+=rect.bottom-area.bottom+10;
+                else if(rect.top<area.top+10)bodyScroll.scrollTop+=rect.top-area.top-10;
+            });
+        }
+        viewport?.addEventListener('resize',fitInquiry);
+        viewport?.addEventListener('scroll',fitInquiry);
+        inquiryDialog.addEventListener('focusin',fitInquiry);
+        inquiryDialog.addEventListener('close',()=>{
+            inquiryDialog.querySelectorAll('details').forEach(item=>item.open=false);
+            inquiryDialog.style.removeProperty('--visible-top');
+            inquiryDialog.style.removeProperty('--visible-height');
+        });
+        inquiryForm.addEventListener('reset',()=>queueMicrotask(showPickedStyles));
+
         const renderCollection = () => {
             if (!currentCollection) return;
             refreshTray();
+            showOfferPicture(currentCollection.id);
+            showPickedStyles();
             if ($('inquiryTitle')) $('inquiryTitle').textContent = collectionName(currentCollection);
             if ($('inquiryPrice')) $('inquiryPrice').textContent = priceText(currentCollection);
             if ($('inquiryGoal')) $('inquiryGoal').textContent = t(`offer.${currentCollection.id}.goal`);
@@ -302,7 +725,8 @@
                 trimStyles();
                 renderCollection();
                 openDialog(inquiryDialog);
-                inquiryDialog.scrollTop = 0;
+                bodyScroll.scrollTop = 0;
+                fitInquiry();
             };
             if (projectDialog?.open) {
                 closeProject();
@@ -385,6 +809,7 @@
             }
             selectedStyles.clear();
             styleBoxes().filter(b=>b.checked).forEach(b=>selectedStyles.add(b.value));
+            showPickedStyles();
             updateSelectedStyles();
             hideResult();
         }));
@@ -493,6 +918,7 @@
                 let loaded = false;
 
                 cover.addEventListener('mouseenter', () => {
+                    if(matchMedia('(max-width:739px)').matches) return;
                     if (!loaded) {
                         videoEl.src = src;
                         loaded = true;
@@ -646,6 +1072,12 @@
         }
 
         const saved = new Set();
+
+        const barLabels = {
+            sr:['Izabrano:', 'Zatraži ponudu'],
+            en:['Selected:', 'Get a quote'],
+            ru:['Выбрано:', 'Запросить цену']
+        };
         const tray = document.createElement('details');
         tray.id = 'choiceTray';
         tray.innerHTML = '<summary><span></span><b aria-live="polite"></b></summary><div class="choice-list"></div>';
@@ -687,22 +1119,29 @@
             controls.push({button,id});
         }
         document.querySelectorAll('.collection-card[data-collection]').forEach(card=>{
-            saveControl(card.querySelector('.collection-body'),card.dataset.collection);
+            saveControl(card.querySelector('.collection-secondary'),card.dataset.collection);
         });
         strategies.forEach(card=>saveControl(card.querySelector('.strategy-card-bottom'),card.querySelector('h3').id));
-        saveControl(inquiryDialog.querySelector('.inquiry-summary'),null);
+        saveControl(inquiryDialog.querySelector('.summary-actions'),null);
         function refreshTray(){
             const w=words();
             const total=saved.size+selectedStyles.size;
+            const labels = barLabels[getLang()] || barLabels.en;
+            actions.classList.add('collection-bar');
             actions.hidden=!total;
-            bookStyle.hidden = !selectedStyles.size && !site.collections.some(c => saved.has(c.id));
-            bookStyle.textContent = ({sr:'Zakaži stil', en:'Book a style', ru:'Заказать стиль'})[getLang()] || 'Book a style';
+            bookStyle.hidden = !total;
+            bookStyle.textContent = labels[1];
             if(!total) tray.open=false;
-            tray.querySelector('summary span').textContent=w[0];
+            tray.querySelector('summary').setAttribute('aria-disabled',String(!total));
+            tray.querySelector('summary span').textContent=labels[0];
             tray.querySelector('b').textContent=total;
             controls.forEach(({button,id})=>{
                 const on=saved.has(id || currentCollection?.id);
-                button.textContent=(on?'✓  ':'＋  ')+w[on?4:3];
+                if (!id || button.closest('.collection-secondary')) {
+                    const label = w[on?4:3] + ' · ' + collectionName(id ? site.collections.find(c=>c.id===id) : currentCollection);
+                    button.setAttribute('aria-label',label);
+                    button.title=label;
+                } else button.textContent=(on?'✓  ':'＋  ')+w[on?4:3];
                 button.setAttribute('aria-pressed',String(on));
             });
             const list=tray.querySelector('.choice-list');
@@ -725,7 +1164,7 @@
             });
             if(selectedStyles.size)heading(w[2]);
             site.styles.filter(i=>selectedStyles.has(i.id)).forEach(i=>{
-                row(t(i.nameKey)||i.name,()=>document.querySelector('[data-style="'+i.id+'"]').scrollIntoView({block:'center'}),
+                row(t(i.nameKey)||i.name,()=>previewStyle(i.id, true),
                     ()=>{selectedStyles.delete(i.id);updateSelectedStyles();});
             });
             try {sessionStorage.setItem('bm.selection.v1',JSON.stringify([[...saved],[...selectedStyles]]));} catch {}
@@ -735,6 +1174,26 @@
             items.forEach(i=>{if(services.includes(i.id))saved.add(i.id);});
             site.styles.forEach(i=>{if(styles.includes(i.id))selectedStyles.add(i.id);});
         } catch {}
+        if(selectedStyles.size) previewStyle([...selectedStyles][0]);
+        tray.querySelector('summary').addEventListener('click', e=>{
+            if(!saved.size && !selectedStyles.size) e.preventDefault();
+        });
+
+
+        function formatAnswers(){
+            document.querySelectorAll('#faq .faq-list details>p').forEach(p=>{
+                const sentences=p.textContent.trim().split(/(?<=[.!?])\s+(?=[A-ZА-ЯŠĐČĆŽ])/u);
+                if(sentences.length<2) return;
+                p.replaceChildren();
+                for(const sentence of sentences){
+                    const part=document.createElement('span');
+                    part.textContent=sentence+' ';
+                    p.append(part);
+                }
+            });
+        }
+        formatAnswers();
+        document.addEventListener('bm:langchange',formatAnswers);
         document.addEventListener('bm:langchange',refreshTray);
         document.addEventListener('click',e=>{if(!tray.contains(e.target)&&!e.composedPath().includes(tray))tray.open=false;});
         document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tray.open){tray.open=false;tray.querySelector('summary').focus();}});
@@ -744,17 +1203,4 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
     else init();
-})();
-
-(() => {
- const dialog = document.getElementById('inquiryDialog');
- const syncCount = () => {
-   const count = dialog.querySelectorAll('input[name="styles"]:checked').length;
-   document.getElementById('pickedCount').textContent = count ? '(' + count + ')' : '';
- };
- dialog.addEventListener('change', syncCount);
- new MutationObserver(() => {
-   if (dialog.open) syncCount();
-   else dialog.querySelectorAll('details').forEach(el => el.open = false);
- }).observe(dialog, {attributes:true, attributeFilter:['open']});
 })();

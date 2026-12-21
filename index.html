@@ -55,6 +55,8 @@
     <link rel="stylesheet" href="css/readability-depth.css">
     <link rel="stylesheet" href="css/hero.css?v=blend1">
 <link rel="stylesheet" href="css/adjustments.css?v=blend1">
+<link rel="stylesheet" href="css/collection-layout.css?v=54c36e063d11">
+<link rel="stylesheet" href="css/editorial.css?v=8908024f4b10">
 </head>
 
 <body>
@@ -334,8 +336,8 @@
         ============================================ -->
         <section class="work-section section-pad wrap" id="work" aria-labelledby="workTitle">
             <div class="work-films" aria-hidden="true">
-                <video muted playsinline preload="none" src="media/monte-film.mp4"></video>
-                <video muted playsinline preload="none" src="media/cosmos-film.mp4"></video>
+                <video muted playsinline preload="none" poster="media/monte-poster.jpg" src="media/monte-film.mp4"></video>
+                <video muted playsinline preload="none" poster="media/cosmos-poster.jpg" src="media/cosmos-film.mp4"></video>
             </div>
             <div class="section-heading">
                 <p class="eyebrow"><span class="section-number">02 /</span> <span data-i18n="work.label">Izabrani Radovi</span></p>
@@ -471,7 +473,7 @@
 
                 <!-- Standard Tier -->
                 <div class="tier-heading">
-                    <h3><span data-i18n="offer.standard_label">Osnovne kolekcije</span></h3>
+                    <h3 id="signatureTitle"><span data-i18n="offer.standard_label">Osnovne kolekcije</span></h3>
                     <p data-i18n="offer.standard_desc">
                         Vaš identitet. Vaš stil. Naša kreativna perspektiva. Produkcije za pojedince i brendove koji žele dosledan, autentičan i prepoznatljiv vizuelni identitet.
                     </p>
@@ -490,7 +492,12 @@
                                 <p class="collection-price"><span data-i18n="offer.from">Od</span> 590 €</p>
                             </div>
                             <p data-i18n="offer.personal.goal" class="collection-goal">Vaš identitet. Vaš lični potpis.</p>
-                            <details class="collection-details">
+                            <button type="button" class="text-link collection-cta" data-inquire="personal">
+                                <span data-i18n="offer.cta">Zatražite ponudu</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
+                        <div class="collection-secondary">
+                        <details class="collection-details">
                                 <summary>
                                     <span data-i18n="ui.collection_scope">Koncept i kompletan obim</span>
                                     <span class="plus-icon" aria-hidden="true">+</span>
@@ -511,17 +518,15 @@
                                     <p data-i18n="offer.personal.note" class="collection-note">Početna cena za osnovni obim kolekcije. Detalje potvrđujemo individualnom ponudom.</p>
                                 </div>
                             </details>
-                            <button type="button" class="text-link collection-cta" data-inquire="personal">
-                                <span data-i18n="offer.cta">Zatražite ponudu</span>
-                                <span class="arrow" aria-hidden="true">↗</span>
-                            </button>
                         </div>
-                    </article>
+                    </div>
+                </article>
 
                     <!-- 02 Brand Presence -->
                     <article class="collection-card collection-brand" data-collection="brand">
                         <div class="collection-visual">
                             <img src="media/cosmos-poster.jpg" width="1200" height="900" alt="Brand Presence — vizuelni pravac kolekcije" loading="lazy" decoding="async">
+
                             <span class="collection-index">02</span>
                         </div>
                         <div class="collection-body">
@@ -530,11 +535,19 @@
                                 <p class="collection-price"><span data-i18n="offer.from">Od</span> 990 €</p>
                             </div>
                             <p data-i18n="offer.brand.goal" class="collection-goal">Stvorite prisustvo koje se pamti.</p>
-                            <details class="collection-details">
+                            <button type="button" class="text-link collection-cta" data-inquire="brand">
+                                <span data-i18n="offer.cta">Zatražite ponudu</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
+                        <div class="collection-secondary">
+                        <details class="collection-details">
                                 <summary>
                                     <span data-i18n="ui.collection_scope">Koncept i kompletan obim</span>
                                     <span class="plus-icon" aria-hidden="true">+</span>
                                 </summary>
+<button type="button" class="portfolio-example" data-project="cosmos">
+                                <span data-i18n="ui.portfolio_example">Primer iz portfolija</span> · COSMOS
+                            </button>
                                 <div class="collection-full">
                                     <p data-i18n="offer.brand.description">
                                         Spajamo fotografiju, video i kreativni pristup kako bismo istakli karakter vašeg brenda, predstavili njegove proizvode i stvorili dosledno vizuelno prisustvo. Za kompanije i brendove koji žele da unaprede komunikaciju i profesionalni imidž.
@@ -552,15 +565,9 @@
                                     <p data-i18n="offer.brand.note" class="collection-note">Početna cena za osnovni obim kolekcije. Prava korišćenja i konačan obim potvrđujemo ponudom.</p>
                                 </div>
                             </details>
-                            <button type="button" class="text-link collection-cta" data-inquire="brand">
-                                <span data-i18n="offer.cta">Zatražite ponudu</span>
-                                <span class="arrow" aria-hidden="true">↗</span>
-                            </button>
-                            <button type="button" class="portfolio-example" data-project="cosmos">
-                                <span data-i18n="ui.portfolio_example">Primer iz portfolija</span> · COSMOS
-                            </button>
                         </div>
-                    </article>
+                    </div>
+                </article>
 
                     <!-- 03 Custom System -->
                     <article class="collection-card collection-custom" data-collection="custom">
@@ -574,7 +581,12 @@
                                 <p class="collection-price"><span data-i18n="offer.on_request">Cena na upit</span></p>
                             </div>
                             <p data-i18n="offer.custom.goal" class="collection-goal">Vaša vizija. Bez unapred definisanih granica.</p>
-                            <details class="collection-details">
+                            <button type="button" class="text-link collection-cta" data-inquire="custom">
+                                <span data-i18n="offer.custom_cta">Kreirajte svoju kolekciju</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
+                        <div class="collection-secondary">
+                        <details class="collection-details">
                                 <summary>
                                     <span data-i18n="ui.collection_scope">Koncept i kompletan obim</span>
                                     <span class="plus-icon" aria-hidden="true">+</span>
@@ -600,17 +612,14 @@
                                     </p>
                                 </div>
                             </details>
-                            <button type="button" class="text-link collection-cta" data-inquire="custom">
-                                <span data-i18n="offer.custom_cta">Kreirajte svoju kolekciju</span>
-                                <span class="arrow" aria-hidden="true">↗</span>
-                            </button>
                         </div>
-                    </article>
+                    </div>
+                </article>
                 </div>
 
                 <!-- Campaign Tier -->
                 <div class="tier-heading">
-                    <h3><span data-i18n="offer.campaign_label">Kampanjska iskustva</span></h3>
+                    <h3 id="campaignTitle"><span data-i18n="offer.campaign_label">Kampanjska iskustva</span></h3>
                     <p data-i18n="offer.campaign_desc">
                         Više od sadržaja. Potpuno kreativno iskustvo. Proširene produkcije koje povezuju originalne koncepte, umetničku direkciju i filmsko pripovedanje.
                     </p>
@@ -629,7 +638,12 @@
                                 <p class="collection-price"><span data-i18n="offer.from">Od</span> 1.290 €</p>
                             </div>
                             <p data-i18n="offer.iconic-personal.goal" class="collection-goal">Jedan identitet. Tri perspektive. Prepoznatljivo prisustvo.</p>
-                            <details class="collection-details">
+                            <button type="button" class="text-link collection-cta" data-inquire="iconic-personal">
+                                <span data-i18n="offer.cta">Zatražite ponudu</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
+                        <div class="collection-secondary">
+                        <details class="collection-details">
                                 <summary>
                                     <span data-i18n="ui.collection_scope">Koncept i kompletan obim</span>
                                     <span class="plus-icon" aria-hidden="true">+</span>
@@ -656,17 +670,15 @@
                                     </p>
                                 </div>
                             </details>
-                            <button type="button" class="text-link collection-cta" data-inquire="iconic-personal">
-                                <span data-i18n="offer.cta">Zatražite ponudu</span>
-                                <span class="arrow" aria-hidden="true">↗</span>
-                            </button>
                         </div>
-                    </article>
+                    </div>
+                </article>
 
                     <!-- 05 Iconic Brand Identity -->
                     <article class="collection-card collection-iconic-brand" data-collection="iconic-brand">
                         <div class="collection-visual">
                             <span class="artwork" style="--art-position:0% 0%" role="img" aria-label="BM DESIGN01 — vizuelni primer kreativnog stila"></span>
+
                             <span class="collection-index">05</span>
                         </div>
                         <div class="collection-body">
@@ -675,11 +687,19 @@
                                 <p class="collection-price"><span data-i18n="offer.from">Od</span> 1.790 €</p>
                             </div>
                             <p data-i18n="offer.iconic-brand.goal" class="collection-goal">Vaš brend. Vaš prepoznatljiv potpis.</p>
-                            <details class="collection-details">
+                            <button type="button" class="text-link collection-cta" data-inquire="iconic-brand">
+                                <span data-i18n="offer.cta">Zatražite ponudu</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
+                        <div class="collection-secondary">
+                        <details class="collection-details">
                                 <summary>
                                     <span data-i18n="ui.collection_scope">Koncept i kompletan obim</span>
                                     <span class="plus-icon" aria-hidden="true">+</span>
                                 </summary>
+<button type="button" class="portfolio-example" data-project="cosmos">
+                                <span data-i18n="ui.portfolio_example">Primer iz portfolija</span> · COSMOS
+                            </button>
                                 <div class="collection-full">
                                     <p data-i18n="offer.iconic-brand.description">
                                         Kroz kreativnu direkciju, profesionalnu fotografiju i filmsko pripovedanje stvaramo prepoznatljiv vizuelni svet vašeg brenda. Svaki detalj oblikujemo tako da predstavi njegov karakter, vrednosti i jedinstvenu perspektivu.
@@ -702,20 +722,15 @@
                                     </p>
                                 </div>
                             </details>
-                            <button type="button" class="text-link collection-cta" data-inquire="iconic-brand">
-                                <span data-i18n="offer.cta">Zatražite ponudu</span>
-                                <span class="arrow" aria-hidden="true">↗</span>
-                            </button>
-                            <button type="button" class="portfolio-example" data-project="cosmos">
-                                <span data-i18n="ui.portfolio_example">Primer iz portfolija</span> · COSMOS
-                            </button>
                         </div>
-                    </article>
+                    </div>
+                </article>
 
                     <!-- 06 Brand Campaign -->
                     <article class="collection-card collection-campaign" data-collection="campaign">
                         <div class="collection-visual">
                             <img src="media/monte-poster.jpg" width="1200" height="900" alt="Brand Campaign — vizuelni pravac kolekcije" loading="lazy" decoding="async">
+
                             <span class="collection-index">06</span>
                         </div>
                         <div class="collection-body">
@@ -724,11 +739,19 @@
                                 <p class="collection-price"><span data-i18n="offer.from">Od</span> 2.490 €</p>
                             </div>
                             <p data-i18n="offer.campaign.goal" class="collection-goal">Stvorite nešto nezaboravno.</p>
-                            <details class="collection-details">
+                            <button type="button" class="text-link collection-cta" data-inquire="campaign">
+                                <span data-i18n="offer.cta">Zatražite ponudu</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
+                        <div class="collection-secondary">
+                        <details class="collection-details">
                                 <summary>
                                     <span data-i18n="ui.collection_scope">Koncept i kompletan obim</span>
                                     <span class="plus-icon" aria-hidden="true">+</span>
                                 </summary>
+<button type="button" class="portfolio-example" data-project="monte">
+                                <span data-i18n="ui.portfolio_example">Primer iz portfolija</span> · MONTÉ
+                            </button>
                                 <div class="collection-full">
                                     <p data-i18n="offer.campaign.description">
                                         Od prvog koncepta do završnog kadra razvijamo vizuelna iskustva koja povezuju identitet brenda sa emocijom, atmosferom i originalnom pričom. Za ambiciozne brendove koji žele svoju viziju da pretvore u prepoznatljivu kreativnu kampanju.
@@ -752,15 +775,9 @@
                                     </p>
                                 </div>
                             </details>
-                            <button type="button" class="text-link collection-cta" data-inquire="campaign">
-                                <span data-i18n="offer.cta">Zatražite ponudu</span>
-                                <span class="arrow" aria-hidden="true">↗</span>
-                            </button>
-                            <button type="button" class="portfolio-example" data-project="monte">
-                                <span data-i18n="ui.portfolio_example">Primer iz portfolija</span> · MONTÉ
-                            </button>
                         </div>
-                    </article>
+                    </div>
+                </article>
 
                     <!-- 07 Event Storytelling -->
                     <article class="collection-card collection-event" data-collection="event">
@@ -774,7 +791,12 @@
                                 <p class="collection-price"><span data-i18n="offer.from">Od</span> 2.000 €</p>
                             </div>
                             <p data-i18n="offer.event.goal" class="collection-goal">Trenuci postaju uspomene. Uspomene postaju priče.</p>
-                            <details class="collection-details">
+                            <button type="button" class="text-link collection-cta" data-inquire="event">
+                                <span data-i18n="offer.cta">Zatražite ponudu</span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
+                        <div class="collection-secondary">
+                        <details class="collection-details">
                                 <summary>
                                     <span data-i18n="ui.collection_scope">Koncept i kompletan obim</span>
                                     <span class="plus-icon" aria-hidden="true">+</span>
@@ -800,12 +822,9 @@
                                     </p>
                                 </div>
                             </details>
-                            <button type="button" class="text-link collection-cta" data-inquire="event">
-                                <span data-i18n="offer.cta">Zatražite ponudu</span>
-                                <span class="arrow" aria-hidden="true">↗</span>
-                            </button>
                         </div>
-                    </article>
+                    </div>
+                </article>
                 </div>
 
                 <!-- Pricing Notes -->
@@ -1053,19 +1072,16 @@
                 <span aria-hidden="true">×</span>
             </button>
         </div>
-        <div class="inquiry-layout">
-<video class="star-field" muted loop playsinline preload="none" poster="media/stars.jpg" aria-hidden="true" tabindex="-1"></video>
-            <aside class="inquiry-summary">
-                <p class="eyebrow"><span data-i18n="offer.label">Naše kolekcije</span></p>
-                <h2 id="inquiryTitle">Custom System</h2>
-                <p id="inquiryPrice" class="inquiry-price"></p>
-                <p id="inquiryGoal" class="inquiry-goal"></p>
-                <details class="offer-scope"><summary><span data-i18n="offer.includes">Kolekcija uključuje</span></summary><ul id="inquiryIncludes"></ul></details>
-            </aside>
-            <form id="inquiryForm">
-                <div class="field">
-                    <label for="collectionSelect"><span data-i18n="ui.collection_label">Izabrana kolekcija</span></label>
-                    <select id="collectionSelect" name="collection">
+        <video class="star-field" muted loop playsinline preload="none" poster="media/stars.jpg" aria-hidden="true" tabindex="-1"></video>
+        <form id="inquiryForm">
+            <div class="inquiry-layout">
+                <aside class="inquiry-summary">
+                    <div class="offer-heading">
+                        <div id="offerPicture" aria-hidden="true"></div>
+                        <div class="offer-picker">
+                            <label for="collectionSelect" data-i18n="ui.collection_label">Izabrana kolekcija</label>
+                            <h2 id="inquiryTitle">Custom System</h2>
+                            <select id="collectionSelect" name="collection">
                         <option value="personal" data-i18n="offer.personal.name">Personal Identity</option>
                         <option value="brand" data-i18n="offer.brand.name">Brand Presence</option>
                         <option value="custom" data-i18n="offer.custom.name">Custom System</option>
@@ -1074,78 +1090,101 @@
                         <option value="campaign" data-i18n="offer.campaign.name">Brand Campaign</option>
                         <option value="event" data-i18n="offer.event.name">Event Storytelling</option>
                     </select>
+                        </div>
+                        <p id="inquiryPrice" class="inquiry-price"></p>
+                    </div>
+                    <p id="inquiryGoal" class="inquiry-goal"></p>
+                    <div class="summary-actions">
+                        <details class="offer-scope"><summary><span data-i18n="offer.includes">Kolekcija uključuje</span></summary><ul id="inquiryIncludes"></ul></details>
+                    </div>
+                </aside>
+                <div class="inquiry-fields">
+                    <section aria-labelledby="contactFieldsTitle">
+                        <div class="inquiry-heading">
+                            <h3 id="contactFieldsTitle"><span>01 /</span> <span data-i18n="inquiry.contact">Vaši podaci</span></h3>
+                            <small data-i18n="inquiry.required">* Obavezna polja</small>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="field-name"><span data-i18n="ui.name">Ime i prezime</span></label>
+                                <input type="text" id="field-name" name="name" required autocomplete="name" placeholder=" " maxlength="250">
+                            </div>
+                            <div class="field">
+                                <label for="field-email"><span data-i18n="ui.email">Email adresa</span></label>
+                                <input type="email" id="field-email" name="email" required autocomplete="email" placeholder=" " maxlength="250">
+                            </div>
+                            <div class="field">
+                                <label for="field-brand"><span data-i18n="ui.brand">Naziv brenda ili kompanije</span></label>
+                                <input type="text" id="field-brand" name="brand" autocomplete="organization" placeholder=" " maxlength="250">
+                            </div>
+                            <div class="field">
+                                <label for="field-social"><span data-i18n="ui.social">Instagram ili veb-sajt</span></label>
+                                <input type="text" id="field-social" name="social" placeholder=" " maxlength="250">
+                            </div>
+                        </div>
+                    </section>
+                    <section aria-labelledby="projectFieldsTitle">
+                        <div class="inquiry-heading">
+                            <h3 id="projectFieldsTitle"><span>02 /</span> <span data-i18n="inquiry.project">Vaš projekat</span></h3>
+                        </div>
+                        <div class="form-grid production-fields">
+                            <div class="field">
+                                <label for="field-location"><span data-i18n="offer.location">Lokacija produkcije</span></label>
+                                <input type="text" id="field-location" name="location" placeholder=" " maxlength="250">
+                            </div>
+                            <div class="field">
+                                <label for="field-timeframe"><span data-i18n="offer.timeframe">Planirani period realizacije</span></label>
+                                <input type="text" id="field-timeframe" name="timeframe" placeholder=" " maxlength="250">
+                            </div>
+                            <div class="field">
+                                <label for="field-details"><span data-i18n="ui.details">Predstavite nam svoju viziju</span></label>
+                                <textarea name="details" id="field-details" rows="4" required placeholder=" " maxlength="6000"></textarea>
+                            </div>
+                        </div>
+                    </section>
+                    <details class="extra-styles">
+                        <summary>
+                            <span data-i18n="modal.styles_label">Kreativni stilovi po izboru</span>
+                            <span id="pickedCount"></span>
+                            <span id="pickedPhotos" aria-hidden="true"></span>
+                        </summary>
+                        <fieldset class="style-options">
+                        <legend><span data-i18n="modal.styles_label">Kreativni Stilovi po Izboru</span></legend>
+                        <p id="styleLimitHint" class="form-note" aria-live="polite"></p>
+                        <div class="style-options-grid">
+                            <label class="style-option"><input type="checkbox" name="styles" value="luxury-minimal"><span>Luxury Minimal</span></label>
+                            <label class="style-option"><input type="checkbox" name="styles" value="cinematic-essence"><span>Cinematic Essence</span></label>
+                            <label class="style-option"><input type="checkbox" name="styles" value="urban-street"><span>Urban Street</span></label>
+                            <label class="style-option"><input type="checkbox" name="styles" value="classic-elegance"><span>Classic Elegance</span></label>
+                            <label class="style-option"><input type="checkbox" name="styles" value="natural-harmony"><span>Natural Harmony</span></label>
+                            <label class="style-option"><input type="checkbox" name="styles" value="artistic-direction"><span>Artistic Direction</span></label>
+                            <label class="style-option"><input type="checkbox" name="styles" value="hot-bold"><span>Hot &amp; Bold</span></label>
+                            <label class="style-option"><input type="checkbox" name="styles" value="retro-revival"><span>Retro Revival</span></label>
+                            <label class="style-option"><input type="checkbox" name="styles" value="futuristic-glow"><span>Futuristic Glow</span></label>
+                        </div>
+                    </fieldset>
+                    </details>
+                    <p class="form-note" id="inquiryDeliveryNote"></p>
                 </div>
-
-                <div class="form-grid">
-                    <div class="field">
-                        <label for="field-name"><span data-i18n="ui.name">Ime i prezime</span></label>
-                        <input type="text" id="field-name" name="name" required autocomplete="name" maxlength="250">
-                    </div>
-                    <div class="field">
-                        <label for="field-email"><span data-i18n="ui.email">Email adresa</span></label>
-                        <input type="email" id="field-email" name="email" required autocomplete="email" maxlength="250">
-                    </div>
-                    </div>
-
-
-                <div class="field">
-                    <label for="field-details"><span data-i18n="ui.details">Predstavite nam svoju viziju</span></label>
-                    <textarea name="details" id="field-details" rows="4" required maxlength="6000"></textarea>
-                </div>
-
-                <details class="extra-fields"><summary><span data-i18n="ui.extra_fields">Dodatni podaci o projektu</span></summary><div class="form-grid"><div class="field">
-                        <label for="field-brand"><span data-i18n="ui.brand">Naziv brenda ili kompanije</span></label>
-                        <input type="text" id="field-brand" name="brand" autocomplete="organization" maxlength="250">
-                    </div>
-                    <div class="field">
-                        <label for="field-social"><span data-i18n="ui.social">Instagram ili veb-sajt</span></label>
-                        <input type="text" id="field-social" name="social" maxlength="250">
-                    </div>
-                    <div class="field">
-                        <label for="field-location"><span data-i18n="offer.location">Lokacija produkcije</span></label>
-                        <input type="text" id="field-location" name="location" maxlength="250">
-                    </div>
-                    <div class="field">
-                        <label for="field-timeframe"><span data-i18n="offer.timeframe">Planirani period realizacije</span></label>
-                        <input type="text" id="field-timeframe" name="timeframe" maxlength="250">
-                    </div>
-                </div>
-
-                </details>
-<details class="extra-styles"><summary><span data-i18n="modal.styles_label">Kreativni stilovi po izboru</span><span id="pickedCount"></span></summary><fieldset class="style-options">
-                    <legend><span data-i18n="modal.styles_label">Kreativni Stilovi po Izboru</span></legend>
-                    <p id="styleLimitHint" class="form-note" aria-live="polite"></p>
-                    <div class="style-options-grid">
-                        <label class="style-option"><input type="checkbox" name="styles" value="luxury-minimal"><span>Luxury Minimal</span></label>
-                        <label class="style-option"><input type="checkbox" name="styles" value="cinematic-essence"><span>Cinematic Essence</span></label>
-                        <label class="style-option"><input type="checkbox" name="styles" value="urban-street"><span>Urban Street</span></label>
-                        <label class="style-option"><input type="checkbox" name="styles" value="classic-elegance"><span>Classic Elegance</span></label>
-                        <label class="style-option"><input type="checkbox" name="styles" value="natural-harmony"><span>Natural Harmony</span></label>
-                        <label class="style-option"><input type="checkbox" name="styles" value="artistic-direction"><span>Artistic Direction</span></label>
-                        <label class="style-option"><input type="checkbox" name="styles" value="hot-bold"><span>Hot &amp; Bold</span></label>
-                        <label class="style-option"><input type="checkbox" name="styles" value="retro-revival"><span>Retro Revival</span></label>
-                        <label class="style-option"><input type="checkbox" name="styles" value="futuristic-glow"><span>Futuristic Glow</span></label>
-                    </div>
-                </fieldset></details>
-<p class="form-note" id="inquiryDeliveryNote"></p>
+            </div>
+            <div class="inquiry-footer">
+                <div id="formResult" class="form-result" aria-live="polite" hidden></div>
                 <button id="inquirySubmit" class="button button-light" type="submit">
                     <span data-i18n="offer.cta">Zatražite ponudu</span>
                     <span class="arrow" aria-hidden="true">↗</span>
                 </button>
-
-                <div id="formResult" class="form-result" aria-live="polite" hidden></div>
-            </form>
-        </div>
+            </div>
+        </form>
     </dialog>
 
     <!-- Translation Dictionaries & Site Data (deferred, preserves load order) -->
     <script defer src="js/translations.js"></script>
-    <script defer src="js/collections-copy.js"></script>
+    <script defer src="js/collections-copy.js?v=9dec55f8fc11"></script>
     <script defer src="js/site-data.js"></script>
     <script defer src="js/strategy-copy.js"></script>
     <script defer src="js/i18n.js"></script>
-    <script defer src="js/main.js?v=choices6"></script>
-<script src="js/work-films.js"></script>
+    <script defer src="js/work-films.js?v=861965d3cf00"></script>
+    <script defer src="js/main.js?v=9abd5ea94486"></script>
 <script src="js/star-field.js?v=30fps"></script>
 </body>
 

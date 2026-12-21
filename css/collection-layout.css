@@ -1,0 +1,130 @@
+/* Collection layout, scoped to the local design review */
+#mainContent #collections {
+ --champagne:#e4ca9c;
+ --hairline:rgba(231,205,159,.28);
+ --catalog-width: min(100%,1320px);
+}
+#mainContent #collections .tier-heading {
+ display:block;text-align:center;width:100%;max-width:740px;margin:56px auto 26px;padding:0
+}
+#mainContent #collections .tier-heading h3{font-size:clamp(32px,5vw,46px);line-height:1.12;text-wrap:balance}
+#mainContent #collections .tier-heading p{max-width:660px;margin:12px auto 0;line-height:1.6;font-size:15px;text-wrap:pretty}
+#mainContent #collections .catalogue-downloads+.tier-heading{margin-top:32px}
+#mainContent #collections .collection-grid{
+ display:grid;width:var(--catalog-width);max-width:none;margin-inline:auto;grid-template-columns:minmax(0,460px);
+ align-items:start;justify-content:center;gap:38px 24px
+}
+#mainContent #collections .collection-card{
+ width:100%;max-width:none;padding:0;margin:0;display:flex;flex-direction:column;
+ align-items:stretch;grid-column:auto;border:none;background:none;box-shadow:none
+}
+#mainContent #collections .collection-visual{
+ width:calc(100% - 6px);margin:3px;aspect-ratio:3/2;outline:1px solid var(--gold);
+ outline-offset:2px;overflow:hidden;isolation:isolate
+}
+#mainContent #collections .collection-visual::before{
+ content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(145deg,rgba(0,0,0,.48),transparent 34%),linear-gradient(0deg,#0004,transparent 30%)
+}
+#mainContent #collections .collection-index{
+ top:11px;left:11px;bottom:auto;border-radius:30px;padding:6px 12px;background:linear-gradient(140deg,#090909ec,#161616c9);
+ border:1px solid #f8e7c969;color:#fff3db;font:600 13px/1.1 var(--body);letter-spacing:.06em;text-shadow:none;font-variant-numeric:tabular-nums
+}
+#mainContent #collections .portfolio-example{
+ position:absolute;z-index:3;inset:auto 6px 4px auto;display:flex;align-items:center;justify-content:center;
+ width:auto;max-width:calc(100% - 12px);min-height:44px;margin:0;padding:8px 12px;border:none;
+ color:white;background:none;text-decoration:none;gap:5px;font:500 11.5px/1.35 var(--body);isolation:isolate
+}
+#mainContent #collections .portfolio-example::before{
+ content:'';position:absolute;inset:6px 0;z-index:-1;border:1px solid #ffffff54;border-radius:22px;background:#090909dc
+}
+#mainContent #collections .portfolio-example::after{display:none}
+#mainContent #collections .portfolio-example:hover::before{border-color:var(--champagne)}
+#mainContent #collections .collection-body{padding:0;display:block;width:100%;text-shadow:0 1px 5px #000}
+#mainContent #collections .collection-top{
+ margin:14px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;gap:10px;min-height:0;text-align:left
+}
+#mainContent #collections .collection-top h4{
+ font:400 clamp(23px,6.3vw,28px)/1.07 var(--display);min-width:0;
+ min-height:2.14em;display:flex;align-items:center;text-wrap:balance;letter-spacing:-.015em;overflow-wrap:normal
+}
+#mainContent #collections .collection-price{
+ font:500 14px/1.4 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;
+ color:var(--champagne);justify-self:end;text-align:right
+}
+#mainContent #collections .collection-goal{
+ margin:6px 0 16px;min-height:3em;font:400 14px/1.5 var(--body);color:#e3ded5;text-wrap:pretty
+}
+#mainContent #collections .collection-cta{
+ width:100%;min-height:48px;padding:11px 12px;display:flex;align-items:center;justify-content:center;
+ margin:0;gap:12px;background:var(--champagne);color:#17140f;border:0;border-radius:5px;text-shadow:none;
+ font:600 14px/1.4 var(--body);letter-spacing:0;white-space:normal;text-align:center
+}
+#mainContent #collections .collection-cta:hover{background:#f1dcb9}
+#mainContent #collections .collection-cta .arrow{filter:brightness(.15);flex:0 0 17px;height:17px}
+#mainContent #collections .collection-secondary{position:relative;margin-top:5px;border-bottom:1px solid var(--hairline)}
+#mainContent #collections .collection-details{border:0}
+#mainContent #collections .collection-details summary{
+ width:calc(100% - 50px);min-height:48px;display:flex;justify-content:flex-start;gap:8px;padding:8px 0;
+ letter-spacing:0;color:#e7dfd2;font:500 13px/1.4 var(--body);cursor:pointer
+}
+#mainContent #collections .plus-icon{color:var(--champagne);font-size:21px;line-height:1}
+#mainContent #collections .collection-secondary .save-choice{
+ position:absolute;top:1px;right:0;width:46px;height:46px;display:grid;place-items:center;
+ border:0;padding:0;margin:0;color:var(--champagne)
+}
+#mainContent #collections .save-choice::before{
+ content:"";width:20px;height:22px;background:currentColor;
+ mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M3 2H17V21L10 16L3 21Z' stroke='black' stroke-width='1.7' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E")
+}
+#mainContent #collections .save-choice[aria-pressed=true]::before{
+ mask:none;clip-path:polygon(10% 5%,90% 5%,90% 95%,50% 72%,10% 95%);background:#ffe1a6
+}
+#mainContent #collections .collection-card:has(.save-choice[aria-pressed=true]) .collection-visual{outline:2px solid #ffe1a6}
+#mainContent #collections :is(summary,button):focus-visible{outline:2px solid white;outline-offset:2px}
+#mainContent #collections .collection-full,#mainContent #collections .pricing-details,#faq .faq-list details[open]{
+ background:rgba(10,10,10,.9);border-radius:6px
+}
+#mainContent #collections .collection-full{padding:14px 12px;font-size:14px;line-height:1.65;color:#e4dfd6}
+#mainContent #collections .pricing-details{
+ max-width:900px;margin:36px auto 0;padding:0 16px;border:1px solid var(--hairline)
+}
+#mainContent #collections .pricing-details summary{cursor:pointer;min-height:58px;font:500 16px/1.4 var(--body)}
+#mainContent #collections .pricing-copy{padding:0 0 18px;font:400 15px/1.6 var(--body);color:#ded9d1}
+#faq .faq-list details>p span{display:block;max-width:65ch}
+#faq .faq-list details>p span+span{margin-top:.65em}
+#collections .star-field{opacity:.6}
+#collections{background-image:none}
+#collections :is(button,summary){scroll-margin-block:95px}
+#choiceActions.collection-bar{
+ bottom:calc(10px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);
+ width:min(460px,100% - 22px);max-width:none;display:flex;gap:8px;justify-content:space-between;
+ padding:6px;border:1px solid #c3a97b88;border-radius:34px;background:#10100ff7;
+ box-shadow:0 6px 26px #000a;backdrop-filter:blur(14px)
+}
+body.dialog-open #choiceActions.collection-bar,#choiceActions.collection-bar[hidden]{display:none}
+.collection-bar #choiceTray{order:-1;position:static}
+.collection-bar #choiceTray summary{gap:6px;padding:0 4px 0 10px;box-shadow:none;background:none;border:0;font-size:13px}
+.collection-bar #choiceTray summary[aria-disabled=true]{cursor:default}
+.collection-bar #choiceTray b{background:none;color:#f4d39b;width:auto;font-size:15px}
+.collection-bar #choiceTray .choice-list{left:0;right:auto;width:100%;max-height:55dvh}
+.collection-bar #bookStyle{min-height:46px;flex:1;max-width:240px;font-size:14px;padding:8px}
+@media(min-width:641px){
+ #mainContent #collections .collection-grid{grid-template-columns:repeat(2,minmax(0,360px))}
+ #mainContent #collections .collection-grid-standard .collection-card:last-child{grid-column:1/-1;width:calc((100% - 24px)/2)}
+ #mainContent #collections .collection-top h4{font-size:clamp(22px,2.1vw,27px)}
+}
+@media(min-width:990px){
+ #mainContent #collections .collection-grid-standard{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px}
+ #mainContent #collections .collection-grid-standard .collection-card:last-child{grid-column:auto;width:100%}
+}
+@media(min-width:1220px){
+ #mainContent #collections .collection-grid-campaign{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:355px){
+ #mainContent #collections .collection-top h4{font-size:21px}
+ #mainContent #collections .collection-price{font-size:13px}
+ #mainContent #collections .collection-goal{font-size:13px}
+ .collection-bar #bookStyle{font-size:13px}
+}

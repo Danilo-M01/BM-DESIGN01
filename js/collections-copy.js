@@ -766,3 +766,9 @@ Object.assign(translations, {
     "ru": "Запрос отправлен ✓"
   }
 });
+
+Object.assign(translations, {
+  "inquiry.contact": {"sr":"Vaši podaci", "en":"Your details", "ru":"Ваши данные"},
+  "inquiry.project": {"sr":"Vaš projekat", "en":"Your project", "ru":"Ваш проект"},
+  "inquiry.required": {"sr":"* Obavezna polja", "en":"* Required fields", "ru":"* Обязательные поля"}
+});
