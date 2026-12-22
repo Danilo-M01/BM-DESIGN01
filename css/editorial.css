@@ -49,7 +49,7 @@ body dialog[open]{outline:var(--ed-rule)}
  position:relative;inset:auto;isolation:isolate;width:fit-content;max-width:100%;margin:8px 0;min-height:44px;color:var(--ed-gold)
 }
 #mainContent #collections details[open] summary{color:var(--ed-gold)}
-#mainContent #collections .collection-top{align-items:baseline}
+#mainContent #collections .collection-grid-standard .collection-top{align-items:baseline}
 #mainContent #strategy .strategy-grid{align-items:stretch;width:100%;max-width:none}
 #mainContent #strategy .strategy-card{padding:24px 0;border:0;border-top:var(--ed-rule);display:flex;flex-direction:column}
 #mainContent #strategy .strategy-card-bottom{margin-top:auto;padding-top:18px}
