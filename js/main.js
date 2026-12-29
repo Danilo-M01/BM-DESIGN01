@@ -36,7 +36,7 @@
             'ui.open_image': { sr: 'Otvorite celu sliku', en: 'Open full image', ru: 'Открыть изображение целиком' },
             'ui.style_limit_reached': { sr: 'Ova kolekcija uključuje do 3 stila. Uklonite jedan pre novog izbora.', en: 'This collection includes up to 3 styles. Remove one before choosing another.', ru: 'Эта коллекция включает до 3 стилей. Снимите один выбор, прежде чем добавить другой.' },
             'ui.sending': { sr: 'Slanje upita…', en: 'Sending inquiry…', ru: 'Отправка запроса…' },
-            'ui.inquiry_sent': { sr: 'Upit je poslat. Javićemo vam se e-poštom.', en: 'Inquiry sent. The details will be discussed by email.', ru: 'Запрос отправлен. Детали будут согласованы по электронной почте.' },
+            'ui.inquiry_sent': { sr: 'Upit je poslat. Dogovor o detaljima sledi putem emaila.', en: 'Inquiry sent. The details will be discussed by email.', ru: 'Запрос отправлен. Детали будут согласованы по электронной почте.' },
             'ui.inquiry_error': { sr: 'Upit nije poslat. Pokušajte ponovo ili pišite na collab@bmdesign01.com.', en: 'The inquiry was not sent. Please try again or email collab@bmdesign01.com.', ru: 'Запрос не отправлен. Попробуйте ещё раз или напишите на collab@bmdesign01.com.' }
         };
 
@@ -878,7 +878,7 @@
                     submitting = false;
                     if (submitBtn) {
                         submitBtn.disabled = false;
-                        setButtonLabel(submitBtn, t('cro.send'));
+                        setButtonLabel(submitBtn, t('offer.cta'));
                     }
                 }
             });
@@ -1074,7 +1074,7 @@
         const saved = new Set();
 
         const barLabels = {
-            sr:['Izabrano', 'Zatražite ponudu'],
+            sr:['Izabrano:', 'Zatraži ponudu'],
             en:['Selected:', 'Get a quote'],
             ru:['Выбрано:', 'Запросить цену']
         };
@@ -1141,7 +1141,7 @@
                     const label = w[on?4:3] + ' · ' + collectionName(id ? site.collections.find(c=>c.id===id) : currentCollection);
                     button.setAttribute('aria-label',label);
                     button.title=label;
-                } else button.textContent=(on?'✓  ':'+  ')+w[on?4:3];
+                } else button.textContent=(on?'✓  ':'＋  ')+w[on?4:3];
                 button.setAttribute('aria-pressed',String(on));
             });
             const list=tray.querySelector('.choice-list');
