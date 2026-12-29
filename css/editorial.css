@@ -574,3 +574,7 @@ body dialog[open]{outline:var(--ed-rule)}
  #inquiryDialog[open]{animation:none}
  #inquiryDialog .field:after,#inquiryDialog .field label{transition:none}
 }
+#mainContent .studio-statement .studio-grid{gap:10px}
+#mainContent .studio-statement :is(.eyebrow,.statement-copy){margin-block:0}
+#mainContent .studio-statement{padding-bottom:12px}
+#mainContent .studio-statement + #collections.section-pad{padding-top:clamp(14px,2vw,28px)}

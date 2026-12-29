@@ -1,0 +1,80 @@
+/* Mobile rhythm for the December layout, including the launch presentation. */
+@media (max-width:989px){
+ html{scroll-padding-top:76px}
+ #mainContent{--film-edge:clamp(42px,8svh,76px);--ed-space:clamp(28px,5vw,38px)}
+ #mainContent section.section-pad{scroll-margin-top:0}
+ #mainContent :is(#signatureTitle,#campaignTitle,#strategy-business,#perspectiveLabel,#brand-launch){scroll-margin-top:12px}
+ #mainContent .studio-statement{--edge-top:38px;--edge-bottom:20px}
+ #mainContent #collections{--edge-top:20px}
+ #mainContent #work .work-films{mask-image:linear-gradient(transparent,#000 var(--film-edge),#000 calc(100% - var(--film-edge)),transparent)}
+ #mainContent #brand-launch .launch-talk{min-height:48px}
+ #mainContent :is(a,button,summary){-webkit-tap-highlight-color:rgba(229,199,149,.15)}
+ #mainContent #faq .faq-list summary{padding:15px 0;grid-template-columns:24px minmax(0,1fr) 18px;gap:7px;min-height:50px;font-size:clamp(16px,3.8vw,19px)}
+ #mainContent #faq .faq-list details>p{padding:0 8px 18px 31px;font-size:15px;line-height:1.55}
+ #mainContent #partnerships .process{margin-top:24px;padding-top:20px}
+ #mainContent #partnerships .process li,#mainContent .industry-list>span{padding-block:12px}
+ #mainContent #contact .contact-bottom{gap:18px;padding-top:20px}
+ #mainContent #contact .contact-pretitle{margin-bottom:22px}
+ #choiceActions.collection-bar{max-width:calc(100% - 20px)}
+ #choiceActions .choice-list{max-height:48vh;max-height:48svh;overflow-y:auto;overscroll-behavior:contain}
+ #mainContent #collections .pricing-details{margin-top:22px}
+ #mainContent #collections .tier-heading{margin:32px auto 18px}
+ #mainContent #collections .collection-gallery .collection-top{margin-top:12px}
+ #mainContent #collections .collection-gallery .collection-goal{margin:6px 0 12px}
+ #mainContent #collections .collection-nav{margin-bottom:12px}
+ #mainContent #collections .collection-nav button{min-height:48px;padding-block:6px 9px}
+}
+@media (max-width:799px){
+ #mainContent #brand-launch{margin-bottom:24px}
+ #brand-launch .launch-copy{padding:0 clamp(12px,4vw,22px) 18px}
+ #brand-launch .launch-art{aspect-ratio:1.75;mask-image:linear-gradient(#000 76%,transparent)}
+ #brand-launch h3{font-size:clamp(38px,11.6vw,62px);line-height:.96;margin:12px 0 7px}
+ #brand-launch .launch-label{gap:12px;letter-spacing:.24em}
+ #brand-launch .launch-tag{font-size:clamp(19px,5.3vw,26px)}
+ #brand-launch .launch-intro{margin:10px 0 8px;text-wrap:pretty}
+ #brand-launch summary{gap:10px;min-height:46px}
+ #brand-launch summary:before{width:14px}
+ #brand-launch details p{padding-left:24px}
+ #brand-launch .launch-price{margin:14px 0}
+ #brand-launch .launch-talk{letter-spacing:.11em;font-size:clamp(11px,3vw,14px)}
+ #brand-launch .launch-note{line-height:1.22;margin-top:9px}
+}
+@media (max-width:739px){
+ #home.hero{height:90svh}
+ #mainContent .section-heading{margin-bottom:20px}
+ #mainContent .section-intro,#mainContent .studio-statement .statement-copy,#mainContent #collections .tier-heading p{font-size:clamp(14px,3.7vw,16px);line-height:1.5;text-wrap:pretty}
+ #mainContent #styles,#mainContent #work{padding-block:28px}
+ #mainContent #styles .editorial-styles .style-image{margin-bottom:8px}
+ #mainContent #styles .editorial-styles .style-action{white-space:normal;max-width:34vw;text-align:center;padding-inline:6px}
+ #mainContent #collections .collection-gallery .collection-visual{aspect-ratio:1.72}
+ #mainContent #collections .collection-price{white-space:nowrap;font-variant-numeric:tabular-nums}
+ #mainContent #collections .collection-gallery .collection-grid-campaign h4{min-height:0}
+ #mainContent #collections .collection-gallery .collection-body .collection-top{align-items:center}
+ #mainContent #strategy .strategy-grid{gap:0}
+ #mainContent #strategy .strategy-card{padding:18px 0}
+ #mainContent #strategy .strategy-card-bottom{gap:8px;margin-top:10px}
+ #mainContent #strategy .strategy-contact,#mainContent #contact .button,#mainContent #partnerships .partnership-copy .button{justify-content:center;min-height:48px;width:100%;text-align:center;white-space:normal}
+ #mainContent #partnerships .partnership-photo img{aspect-ratio:1.38;object-position:center}
+ #mainContent #partnerships .partnership-grid{gap:20px}
+ #mainContent #build .custom-grid{gap:22px}
+ #mainContent #build .quote-mark{display:none}
+ #mainContent #build .custom-grid .button .arrow{filter:brightness(.3)}
+ #mainContent #build .custom-grid blockquote small{display:block;margin-bottom:8px}
+ #mainContent #build{--blend:32px;padding-block:48px}
+ #mainContent #build::before,#mainContent #build::after{background:linear-gradient(var(--ink),#24221f 20%,#8d8880 52%,#e2ded6 84%,var(--paper))}
+ #mainContent #build .custom-grid blockquote{padding:12px 0 12px 20px}
+ #mainContent #build .custom-grid blockquote p{font-size:clamp(20px,5.8vw,28px)}
+ #mainContent #build .custom-grid>div>p:not(.eyebrow){margin-top:14px;font-size:14px;line-height:1.55}
+ #mainContent #build .custom-grid .button{margin-top:16px;min-height:48px}
+ #mainContent #contact{padding-bottom:calc(42px + env(safe-area-inset-bottom,0px))}
+ #mainContent #contact .contact-email{font-size:clamp(18px,5.7vw,25px)}
+ body:has(#choiceActions:not([hidden])) footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ #inquiryDialog :is(input,textarea,select){font-size:16px}
+}
+@media(max-width:359px){
+ #brand-launch summary{font-size:13px;gap:8px}
+ #brand-launch .launch-talk{letter-spacing:.07em}
+ #mainContent #styles .editorial-styles .style-text strong{font-size:18px}
+ #mainContent #collections .collection-gallery .collection-top h4{font-size:19px}
+ #mainContent #collections .collection-secondary summary{font-size:12px;gap:5px}
+}
