@@ -1,0 +1,55 @@
+#brand-launch {
+  display:grid;
+  align-items:center;
+  gap:24px;
+  border-top:var(--ed-rule);
+  padding:24px 0 32px;
+  scroll-margin-top:84px;
+  color:#faf5eb;
+}
+#brand-launch .launch-art {
+  aspect-ratio:1.65;
+  background:url("../media/monte-poster.jpg") center / cover no-repeat;
+  box-shadow:inset 0 0 0 1px #e4ca9c88;
+}
+#brand-launch h3 {
+  font:400 clamp(42px,6vw,84px)/.96 var(--display);
+  letter-spacing:-.035em;
+  margin:0 0 20px;
+}
+#brand-launch em {display:block;color:var(--ed-gold)}
+#brand-launch p,#brand-launch ol {
+  font:400 clamp(14px,1.17vw,17px)/1.55 var(--body);
+  color:#ddd6cc;margin:0;
+}
+#brand-launch .launch-intro {font-size:clamp(16px,1.5vw,22px);color:inherit;margin-bottom:8px}
+#brand-launch details {border-block:var(--ed-rule);margin:20px 0;padding:0}
+#brand-launch summary {
+  display:flex;justify-content:space-between;align-items:center;
+  min-height:52px;cursor:pointer;list-style:none;font:500 16px var(--body);
+}
+#brand-launch summary::-webkit-details-marker {display:none}
+#brand-launch summary::after {content:"+";font:300 24px var(--body);color:var(--ed-gold)}
+#brand-launch details[open] summary::after {content:"−"}
+#brand-launch ol {padding:0 0 14px 24px;list-style:decimal-leading-zero}
+#brand-launch li {padding:5px 0 5px 6px}
+#brand-launch li::marker {color:var(--ed-gold);font-size:12px}
+#brand-launch .launch-actions {display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#brand-launch strong {color:var(--ed-gold);font:500 clamp(26px,2.5vw,38px)/1 var(--display);white-space:nowrap}
+#brand-launch .launch-actions a {
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  background:var(--ed-gold);color:#17120b;padding:0 18px;min-height:48px;
+  font:600 14px var(--body);text-decoration:none;
+}
+#brand-launch .launch-actions a:hover {background:#f5dfb9}
+#brand-launch .launch-next {grid-column:1/-1;color:var(--ed-gold);font:500 14px/1.5 var(--body);text-decoration:none}
+#brand-launch .launch-next:hover {color:white}
+#strategy-business {scroll-margin-top:130px}
+@media(max-width:480px){
+  #brand-launch .launch-actions a {width:100%}
+  #brand-launch {gap:18px;padding-block:18px}
+}
+@media(min-width:800px){
+  #brand-launch {grid-template-columns:47% 1fr;column-gap:5%;padding-top:32px}
+  #brand-launch .launch-art {aspect-ratio: .98;align-self:start}
+}
