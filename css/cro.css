@@ -68,3 +68,7 @@ html[lang=sr] #mainContent #collections .collection-body .collection-goal{min-he
 #mainContent #partnerships .partnership-copy .direct-mail{font-size:15px}
 #mainContent #collections .budget{scroll-margin-top:100px}
 @media(max-width:480px){#mainContent #collections .highlights li{font-size:13px}}
+#mainContent .studio-statement .studio-grid{gap:10px}
+#mainContent .studio-statement :is(.eyebrow,.statement-copy){margin-block:0}
+#mainContent .studio-statement{padding-bottom:12px}
+#mainContent .studio-statement + #collections.section-pad{padding-top:clamp(14px,2vw,28px)}
